@@ -26,8 +26,10 @@ target_sources(spectacle PRIVATE
     ExportManager.cpp
     Geometry.cpp
     OcrManager.cpp
+    TesseractRuntimeLoader.cpp
     Gui/CaptureWindow.cpp
     Gui/ExportMenu.cpp
+    Gui/OcrLanguageMenu.cpp
     Gui/HelpMenu.cpp
     Gui/InlineMessageModel.cpp
     Gui/OptionsMenu.cpp
@@ -169,6 +171,7 @@ qt_target_qml_sources(spectacle
     Gui/Magnifier.qml
     Gui/NewScreenshotToolButton.qml
     Gui/OcrAction.qml
+    Gui/OcrLanguageMenuButton.qml
     Gui/OptionsMenuButton.qml
     Gui/Outline.qml
     Gui/QmlUtils.qml

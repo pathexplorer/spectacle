@@ -25,6 +25,7 @@
 #include <QMimeDatabase>
 #include <QPrintDialog>
 #include <QPrinter>
+#include <QSignalBlocker>
 #include <QTimer>
 #include <QWindow>
 #include <chrono>
@@ -263,10 +264,6 @@ void ExportMenu::createOcrLanguageSubmenu()
         connect(ocrManager, &OcrManager::statusChanged, this, &ExportMenu::buildOcrLanguageSubmenu);
     }
 
-    if (auto settings = Settings::self()) {
-        connect(settings, &Settings::ocrLanguagesChanged, this, &ExportMenu::buildOcrLanguageSubmenu);
-    }
-
     connect(m_ocrLanguageMenu, &QMenu::aboutToShow, this, &ExportMenu::buildOcrLanguageSubmenu);
 
     buildOcrLanguageSubmenu();
@@ -318,6 +315,8 @@ void ExportMenu::buildOcrLanguageSubmenu()
 
     setMenuEnabled(!busy);
 
+    const QStringList configuredLanguages = Settings::ocrLanguages();
+
     for (auto it = languages.cbegin(); it != languages.cend(); ++it) {
         const QString &code = it.key();
 
@@ -326,17 +325,38 @@ void ExportMenu::buildOcrLanguageSubmenu()
         }
 
         QAction *languageAction = m_ocrLanguageMenu->addAction(it.value());
+        languageAction->setCheckable(true);
+        languageAction->setChecked(configuredLanguages.contains(code));
         languageAction->setEnabled(!busy);
 
-        connect(languageAction, &QAction::triggered, this, [this, code]() {
-            triggerExtraction(code);
+        connect(languageAction, &QAction::toggled, this, [this, code](bool checked) {
+            onLanguageToggled(code, checked);
         });
     }
 }
 
-void ExportMenu::triggerExtraction(const QString &languageCode)
+void ExportMenu::onLanguageToggled(const QString &code, bool checked)
 {
-    SpectacleCore::instance()->startOcrExtraction(languageCode);
+    auto action = qobject_cast<QAction *>(sender());
+    QStringList languages = Settings::ocrLanguages();
+
+    if (checked) {
+        if (!languages.contains(code)) {
+            languages.append(code);
+        }
+    } else {
+        // Keep at least one language selected
+        if (languages.size() <= 1) {
+            if (action) {
+                const QSignalBlocker blocker(action);
+                action->setChecked(true);
+            }
+            return;
+        }
+        languages.removeAll(code);
+    }
+
+    OcrManager::instance()->setLanguagesByCode(languages);
 }
 
 #include "moc_ExportMenu.cpp"

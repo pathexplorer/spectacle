@@ -596,6 +596,8 @@ MouseArea {
                     visible: !SpectacleCore.videoMode && SpectacleCore.ocrAvailable
                     action: OcrAction {}
                 }
+
+                OcrLanguageMenuButton {}
                  
                 ExportMenuButton {
                     focusPolicy: Qt.NoFocus
@@ -632,6 +634,8 @@ MouseArea {
                     visible: !SpectacleCore.videoMode && SpectacleCore.ocrAvailable
                     action: OcrAction {}
                 }
+
+                OcrLanguageMenuButton {}
                  
                 ExportMenuButton {
                     focusPolicy: Qt.NoFocus

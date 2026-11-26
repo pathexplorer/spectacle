@@ -66,6 +66,8 @@ EmptyPage {
                 visible: !SpectacleCore.videoMode && SpectacleCore.ocrAvailable
                 action: OcrAction {}
             }
+
+            OcrLanguageMenuButton {}
              
             // We only show this in video mode to save space in screenshot mode
             TtToolButton {

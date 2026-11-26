@@ -13,5 +13,5 @@ T.Action {
              SpectacleCore.ocrStatus !== 1
     icon.name: "document-scan"
     text: i18nc("@action", "Extract Text")
-    onTriggered: SpectacleCore.startOcrExtraction()
+    onTriggered: SpectacleCore.startOcrExtraction(OcrLanguageMenu.selectedLanguageCodes)
 }

@@ -51,7 +51,7 @@ private:
     Q_SLOT void onImageChanged();
     Q_SLOT void openScreenshotsFolder();
     Q_SLOT void buildOcrLanguageSubmenu();
-    Q_SLOT void triggerExtraction(const QString &languageCode);
+    Q_SLOT void onLanguageToggled(const QString &code, bool checked);
 
     void getKServiceItems();
     void createOcrLanguageSubmenu();

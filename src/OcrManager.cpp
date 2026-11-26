@@ -217,7 +217,7 @@ void OcrManager::recognizeTextWithLanguage(const QImage &image, const QString &l
         return;
     }
 
-    const QStringList tempLanguages{languageCode};
+    const QStringList tempLanguages = languageCode.split(QLatin1Char('+'), Qt::SkipEmptyParts);
     if (!validateAndApplyLanguages(tempLanguages)) {
         qCWarning(SPECTACLE_LOG) << "Cannot start OCR with language" << languageCode << ": failed to activate language";
         Q_EMIT textRecognized(QString(), QStringList(), false);
